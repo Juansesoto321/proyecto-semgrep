@@ -8,7 +8,11 @@ db.execute("CREATE TABLE IF NOT EXISTS personas (nombre TEXT)")
 @app.post("/guardar")
 def guardar():
     nombre = request.form["nombre"]
-    db.execute(f"INSERT INTO personas VALUES ('{nombre}')")
+    db.execute("INSERT INTO personas VALUES (?)", (nombre,))
     db.commit()
     return "Guardado"
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
 
