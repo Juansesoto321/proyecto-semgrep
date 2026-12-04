@@ -1,0 +1,9 @@
+name: semgrep
+on: push
+jobs:
+  semgrp:
+  runs-on: ubuntu-lastest
+  container: semgrep/semgrep
+  steps:
+    - uses: actions/checkout@v4
+    - run: semgrep  scan -config auto --error app.py
